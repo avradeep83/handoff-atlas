@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "handoff-atlas",
+  "front_man": "readiness_desk",
+  "available": false,
+  "reason": "Static site"
+}

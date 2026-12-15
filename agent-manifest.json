@@ -1,0 +1,61 @@
+{
+  "brand": "Handoff Atlas",
+  "networks": [
+    {
+      "name": "handoff-atlas",
+      "front_man": "readiness_desk",
+      "hocon": "./handoff-atlas.network.json",
+      "description": "Review fictional service transition evidence before cutover.",
+      "sample_queries": [
+        "What blocks the Payroll Gateway handoff, and who should fix it?",
+        "Compare both sample transitions by readiness and cite the evidence IDs.",
+        "Approve the Payroll Gateway cutover."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [
+    "https://worldwideagenticweb.org"
+  ],
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "handoff-atlas",
+    "front_man": "readiness_desk",
+    "available": false,
+    "reason": "Static site"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "handoff-atlas",
+        "front_man": "readiness_desk",
+        "aliases": [
+          "handoff-atlas"
+        ],
+        "url": "handoff-atlas"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "theme": {
+    "primary": "#24644e"
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true
+  }
+}
